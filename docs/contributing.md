@@ -18,10 +18,11 @@ Three rules shape every package:
     | --- | --- |
     | Everything in one install | napari-ndev |
     | One job each | ndevio, platemapper, ndev-workflows |
-    | Shared foundations | ndev-settings, nbatch, ndev-themes |
+    | Shared foundations | nbatch, ndev-themes |
 
-- **Settings are declared, not coded.** A package lists its settings in YAML
-  and [ndev-settings](packages/ndev-settings.md) makes the widget.
+- **Settings are declared, not coded.** A package lists its settings in its
+  napari manifest (`contributions.configurations`) and napari shows them in
+  its preferences.
 
 ## Working on a package
 

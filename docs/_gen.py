@@ -52,9 +52,6 @@ PACKAGES = (
     Package('ndevio', 'ndev-kit/ndevio', api='../api/ndevio.md'),
     Package('nbatch', 'ndev-kit/nbatch', api='../api/nbatch.md'),
     Package(
-        'ndev-settings', 'ndev-kit/ndev-settings', api='../api/ndev-settings.md'
-    ),
-    Package(
         'platemapper',
         'ndev-kit/platemapper',
         blurb='Map the treatments of a microplate onto measurements',

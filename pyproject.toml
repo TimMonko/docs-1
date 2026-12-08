@@ -19,7 +19,6 @@ dependencies = [
     # from the environment, so no repo has to be cloned.
     "ndevio",
     "nbatch",
-    "ndev-settings",
     "platemapper",
 ]
 

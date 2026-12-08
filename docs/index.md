@@ -68,12 +68,6 @@ layers over libraries that have no napari and no Qt in them.
     Turn a function for one file into a batch over a folder, with logging,
     progress and cancelling.
 
--   :lucide-settings: **[ndev-settings](packages/ndev-settings.md)**
-
-    ---
-
-    Settings declared in YAML, with the widget made for you.
-
 -   :lucide-grid-3x3: **[platemapper](packages/platemapper.md)**
 
     ---

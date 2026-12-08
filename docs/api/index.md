@@ -8,5 +8,4 @@ released packages.
 | --- | --- |
 | [ndevio](ndevio.md) | Reading images with their metadata, and turning them into napari layers |
 | [nbatch](nbatch.md) | Running one function over many files |
-| [ndev-settings](ndev-settings.md) | Declaring and reading settings |
 | [platemapper](platemapper.md) | Mapping plate treatments onto measurements |

@@ -52,7 +52,6 @@ nav = [
     { "Libraries" = [
       "packages/ndevio.md",
       "packages/nbatch.md",
-      "packages/ndev-settings.md",
       "packages/platemapper.md",
     ] },
     { "Plugins" = [
@@ -64,7 +63,6 @@ nav = [
     "api/index.md",
     "api/ndevio.md",
     "api/nbatch.md",
-    "api/ndev-settings.md",
     "api/platemapper.md",
   ] },
   { "Contributing" = "contributing.md" },
