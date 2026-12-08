@@ -18,7 +18,7 @@ Then launch napari with the nDev App widget open:
 napari -w napari-ndev "nDev App"
 ```
 
-This is equivalent to `napari -w napari-ndev "nDev App"`. Additional plugins installed via napari's plugin menu persist between sessions.
+The `napari-ndev` command does the same. Additional plugins installed via napari's plugin menu persist between sessions.
 
 To update:
 
@@ -40,7 +40,7 @@ uv pip install napari-ndev[all]
 
 ## Install with pip
 
-**napari-ndev** is a pure Python package and can be installed with [pip] (recommended in a [managed environment](https://biapol.github.io/blog/mara_lampert/getting_started_with_mambaforge_and_python/readme.html)):
+**napari-ndev** is a pure Python package and can be installed with [pip](https://pip.pypa.io/) (recommended in a [managed environment](https://biapol.github.io/blog/mara_lampert/getting_started_with_mambaforge_and_python/readme.html)):
 
 ```bash
 pip install napari-ndev[qtpy-backend]
@@ -66,7 +66,7 @@ napari-ndev
 
 - **`[qtpy-backend]`** - Includes `napari[pyqt6]` for the Qt GUI
 - **`[extras]`** - Additional napari plugins (napari-assistant, simpleitk-image-processing, segment-blobs-and-things-with-membranes)
-- **`[all]`** - Everything above plus ndev-sampledata and ndev-themes (recommended for most users)
+- **`[all]`** - Both of the above (recommended for most users)
 
 Install specific groups as needed:
 
@@ -126,7 +126,7 @@ Run tests:
 pixi run -e dev test
 ```
 
-The `pixi.toml` defines several environments:
+The pixi config in `pyproject.toml` defines several environments:
 
 - `default` - Minimal installation with qtpy-backend
 - `all` - All optional dependencies
