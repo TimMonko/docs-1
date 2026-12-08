@@ -77,8 +77,11 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           name: site
-          path: site # on push there is no pr-number, so the artifact root is site/
+          # the build uploads `site` and `pr-number` as two paths, so the
+          # artifact's root is the repo root and the built site is in site/
+          # even when there is no pr-number (on push)
+          path: artifact
       - uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: site
+          folder: artifact/site
           clean-exclude: pr-preview/
