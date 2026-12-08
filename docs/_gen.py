@@ -140,10 +140,7 @@ def package_page(package: Package, info: dict) -> str:
         + ' · '.join(links)
         + '</p>\n\n'
         f'```sh\npip install {package.name}\n```\n\n'
-        '!!! info "This page is the package\'s own README"\n\n'
-        f'    It is shown as released in version {info["version"]}. '
-        f'To change it, edit `README.md` in '
-        f'[{package.repo}](https://github.com/{package.repo}).\n\n'
+        f'!!! info "This is the README of the current release, {info["version"]}"\n\n'
         '---\n\n'
     )
     body = absolutize(demote_title(info['description'] or ''), package.repo)
