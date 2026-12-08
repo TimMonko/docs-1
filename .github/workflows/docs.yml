@@ -42,15 +42,38 @@ jobs:
           include-hidden-files: true # (.nojekyll)
 
   # push the built site to the gh-pages branch, keeping the PR previews
-  # that docs-preview.yml puts in pr-preview/
+  # that docs-preview.yml puts in pr-preview/ (except for closed PRs)
   deploy:
     if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: read
     steps:
       - uses: actions/checkout@v5
+
+      # (not on PR close: pull_request_target is blocked by default in public
+      # repos, and pull_request can't write to gh-pages for PRs from forks)
+      - name: Remove the previews of closed PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --depth=1 origin gh-pages || exit 0
+          git worktree add --quiet --detach "$RUNNER_TEMP/gh-pages" FETCH_HEAD
+          cd "$RUNNER_TEMP/gh-pages"
+          for dir in pr-preview/pr-*/; do
+            [ -d "$dir" ] || continue
+            number=${dir#pr-preview/pr-}
+            state=$(gh pr view "${number%/}" --json state -q .state) || continue
+            [ "$state" = OPEN ] || git rm -rq "$dir"
+          done
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Remove the docs previews of closed PRs"
+          git push origin HEAD:gh-pages
+
       - uses: actions/download-artifact@v7
         with:
           name: site

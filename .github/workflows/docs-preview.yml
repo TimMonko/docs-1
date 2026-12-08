@@ -1,24 +1,21 @@
-# Deploys the docs built for a PR (by docs.yml) to gh-pages/pr-preview/pr-N/, and
-# removes them when the PR closes.  This runs in the base repo with a write token
-# (so it works for PRs from forks), but it never checks out or runs PR code: it only
-# copies the static site that docs.yml built.
+# Deploys the docs built for a PR (by docs.yml) to gh-pages/pr-preview/pr-N/.  This
+# runs in the base repo with a write token (so it works for PRs from forks), but it
+# never checks out or runs PR code: it only copies the static site that docs.yml built.
+# docs.yml's deploy job removes the previews of closed PRs.
 #
-# (`workflow_run` and `pull_request_target` workflows only run from the default
-# branch, so this has no effect until it's on main.)
+# (`workflow_run` workflows only run from the default branch, so this has no effect
+# until it's on main.)
 name: Docs preview
 on:
   workflow_run:
     workflows: [Docs]
     types: [completed]
-  pull_request_target:
-    types: [closed]
 
 # one at a time per PR branch (the PR number isn't known up here)
 concurrency:
   group: >-
-    docs-preview-${{ github.event.workflow_run.head_repository.full_name ||
-    github.event.pull_request.head.repo.full_name }}-${{
-    github.event.workflow_run.head_branch || github.event.pull_request.head.ref }}
+    docs-preview-${{ github.event.workflow_run.head_repository.full_name }}-${{
+    github.event.workflow_run.head_branch }}
 
 permissions:
   actions: read # to download the artifact from the docs.yml run
@@ -58,14 +55,3 @@ jobs:
           message: |
             Docs preview: ${{ steps.preview.outputs.preview-url }}
             <sub>Built from ${{ github.event.workflow_run.head_sha }}.</sub>
-
-  remove:
-    if: github.event_name == 'pull_request_target'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5 # the base branch, not PR code
-      - uses: rossjrw/pr-preview-action@v1
-        with:
-          action: remove
-          pr-number: ${{ github.event.pull_request.number }}
-          comment: false
