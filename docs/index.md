@@ -24,8 +24,6 @@ processing a whole experiment in batch.
 
 ## What you can do with it
 
-<div class="ndev-steps" markdown>
-
 1.  **Open almost any microscopy file.** `ndevio` reads CZI, LIF, ND2,
     OME-TIFF, OME-Zarr and the other formats [bioio](https://github.com/bioio-devs/bioio)
     supports, and hands napari the scale, units and channel names along with
@@ -38,8 +36,6 @@ processing a whole experiment in batch.
     apply it in batch.
 5.  **Measure and summarize.** Measure every labelled object, attach the
     treatments from a plate map or the file name, and get one tidy table.
-
-</div>
 
 Every step that runs from a widget also runs from Python: the widgets are thin
 layers over libraries that have no napari and no Qt in them.
