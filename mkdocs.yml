@@ -112,7 +112,7 @@ plugins:
   - mkdocstrings:
       handlers:
         python:
-          import:
+          inventories:
             - https://docs.python.org/3/objects.inv
             - https://psygnal.readthedocs.io/en/latest/objects.inv
             - https://pint.readthedocs.io/en/stable/objects.inv
