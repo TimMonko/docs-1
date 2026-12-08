@@ -32,3 +32,19 @@ dev = ["pre-commit"]
 [tool.uv]
 # A site, not a library: nothing to build or install.
 package = false
+
+# `pixi run serve` to preview the site, `pixi run build` to build it.
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64", "osx-64", "osx-arm64"]
+
+[tool.pixi.dependencies]
+python = "3.13.*"
+
+[tool.pixi.environments]
+default = { features = ["dev"], solve-group = "default" }
+
+[tool.pixi.tasks]
+gen = { cmd = "python docs/_gen.py", description = "Write the package and notebook pages" }
+serve = { cmd = "zensical serve", depends-on = ["gen"], description = "Preview the site" }
+build = { cmd = "zensical build --clean --strict", depends-on = ["gen"], description = "Build the site" }

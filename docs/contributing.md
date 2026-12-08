@@ -46,9 +46,10 @@ notebook pages are generated first, by `docs/_gen.py`:
 ```sh
 git clone https://github.com/ndev-kit/ndev-kit.github.io
 cd ndev-kit.github.io
-uv run python docs/_gen.py
-uv run zensical serve
+pixi run serve
 ```
+
+With uv instead: `uv run python docs/_gen.py`, then `uv run zensical serve`.
 
 - A **package page** is that package's `README.md` as released on PyPI. To
   change one, edit the README in the package's own repository.
