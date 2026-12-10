@@ -139,8 +139,6 @@ def package_page(package: Package, info: dict) -> str:
         f'**{info["version"]}** · Python {info["requires_python"] or "3"} · '
         + ' · '.join(links)
         + '</p>\n\n'
-        f'```sh\npip install {package.name}\n```\n\n'
-        f'!!! info "This is the README of the current release, {info["version"]}"\n\n'
         '---\n\n'
     )
     body = absolutize(demote_title(info['description'] or ''), package.repo)
