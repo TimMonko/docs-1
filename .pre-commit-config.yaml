@@ -9,6 +9,7 @@ repos:
     - id: check-merge-conflict
     - id: check-symlinks
     - id: check-yaml
+      exclude: ^docs/examples/ # napari-workflows files, with Python tags
     - id: check-toml
     - id: debug-statements
     - id: end-of-file-fixer
