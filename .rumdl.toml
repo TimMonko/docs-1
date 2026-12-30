@@ -5,9 +5,6 @@
 flavor = "mkdocs" # Zensical reads the same Markdown
 respect-gitignore = true
 
-# issue and PR templates
-exclude = [".github"]
-
 disable = [
   "MD030",  # wants one space after a list marker, but Python-Markdown needs nested blocks indented by 4
   "MD057",  # links to pages that docs/_gen.py writes don't exist yet; `zensical build --strict` checks links

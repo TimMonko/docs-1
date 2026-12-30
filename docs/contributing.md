@@ -5,6 +5,10 @@ The ndev-kit is developed in the open at
 Bug reports, questions and pull requests are all welcome; open them on the
 repository of the package they concern.
 
+Everyone taking part is expected to follow our
+[Code of Conduct](https://github.com/ndev-kit/.github/blob/main/CODE_OF_CONDUCT.md).
+Report problems to [Tim Monko](https://github.com/TimMonko).
+
 ## How the kit is put together
 
 Three rules shape every package:
